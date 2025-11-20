@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Developer Console</title>
+<style>
+    body {
+        background: #0d0d0d;
+        color: #00ff7f;
+        font-family: Consolas, monospace;
+        font-size: 18px;
+        padding: 20px;
+    }
+    #console {
+        white-space: pre-line;
+    }
+    .cursor {
+        display: inline-block;
+        width: 10px;
+        height: 20px;
+        background-color: #00ff7f;
+        animation: blink 0.5s infinite;
+    }
+    @keyframes blink {
+        0%, 50% {opacity: 1;}
+        50.01%, 100% {opacity: 0;}
+    }
+</style>
+</head>
+<body>
+
+<h3>🧠 Developer Terminal — Running...</h3>
+<hr>
+
+<div id="console"></div><span class="cursor"></span>
+
+<script>
+const lines = [
+    "Initializing system...",
+    "Loading environment variables...",
+    "Running build task: yarn build",
+    "",
+    "Installing dependencies...",
+    "✔ react installed",
+    "✔ tailwind installed",
+    "✔ firebase installed",
+    "",
+    "Connecting to server...",
+    "✔ Connected: https://api.dev.local",
+    "",
+    "Running tests...",
+    "✔ Test suite passed (168/168)",
+    "",
+    "git commit -m \"update backend\"",
+    "[main 4f3d21a] update backend",
+    "3 files changed",
+    "",
+    "git push origin main",
+    "Pushing...",
+    "Done ✔",
+    "",
+    "System idle — awaiting next task..."
+];
+
+let i = 0;
+let consoleDiv = document.getElementById("console");
+
+function typeLine() {
+    if (i < lines.length) {
+        consoleDiv.innerText += lines[i] + "\n";
+        i++;
+        setTimeout(typeLine, 700);
+    }
+}
+
+typeLine();
+</script>
+
+</body>
+</html>
